@@ -31,7 +31,7 @@ void AddLockModal::OnRender()
 
 	if (!isProcessing)
 	{
-		TextWidget("Value:");
+		TextWidget("Password:");
 		ImGui::SameLine();
 
 		flags = ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_NoUndoRedo;
@@ -41,6 +41,7 @@ void AddLockModal::OnRender()
 		SameInnerLine();
 		ImGui::Button("*");
 		isPasswordShown = ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left);
+		ImGui::SetItemTooltip("Hold to show password");
 		if (ImGui::Button("Add") || submit)
 		{
 			auto name = std::string_view(nameInput.data());

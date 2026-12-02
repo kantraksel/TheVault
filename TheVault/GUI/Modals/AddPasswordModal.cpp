@@ -24,7 +24,7 @@ void AddPasswordModal::OnRender()
 	ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
 	ImGui::InputText("##Name", nameInput.data(), nameInput.size() - 1, ImGuiInputTextFlags_NoUndoRedo);
 
-	TextWidget("Value:");
+	TextWidget("Password:");
 	ImGui::SameLine();
 
 	auto flags = ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_NoUndoRedo;
@@ -34,6 +34,7 @@ void AddPasswordModal::OnRender()
 	SameInnerLine();
 	ImGui::Button("*");
 	isPasswordShown = ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left);
+	ImGui::SetItemTooltip("Hold to show password");
 	if (ImGui::Button("Add") || submit)
 	{
 		auto name = std::string_view(nameInput.data());

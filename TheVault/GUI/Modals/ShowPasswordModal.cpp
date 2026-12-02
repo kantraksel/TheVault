@@ -15,7 +15,7 @@ void ShowPasswordModal::OnRender()
 	Text("Name:");
 	ImGui::SameLine();
 	Text(store.GetName(selectedIndex));
-	Text("Value:");
+	Text("Password:");
 	ImGui::SameLine();
 	Text(store.GetText(selectedIndex));
 

@@ -32,6 +32,7 @@ void ChangePasswordModal::OnRender()
 	SameInnerLine();
 	ImGui::Button("*");
 	isPasswordShown = ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left);
+	ImGui::SetItemTooltip("Hold to show password");
 	if (ImGui::Button("Change") || submit)
 	{
 		auto pwd = std::string_view(pwdInput.data());

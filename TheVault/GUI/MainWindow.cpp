@@ -84,13 +84,13 @@ void MainWindow::RenderMainArea()
 			{
 				if (ImGui::Button("Show"))
 					showPasswordWarningModal.Open(i);
-				ImGui::SameLine();
+				SameInnerLine();
 				if (ImGui::Button("Copy"))
 				{
 					WinApi::SetClipboardText(store.GetText(i));
 					ImGui::OpenPopup("password_copied");
 				}
-				ImGui::SameLine();
+				SameInnerLine();
 				if (ImGui::Button("Change"))
 					changePasswordModal.Open(i);
 
@@ -121,12 +121,12 @@ void MainWindow::RenderMainArea()
 						}
 					}
 				}
-				ImGui::SameLine();
+				SameInnerLine();
 				if (ImGui::Button("Change"))
 					changeFileModal.Open(i);
 			}
 
-			ImGui::SameLine();
+			SameInnerLine();
 			if (ImGui::Button("Delete"))
 				deleteEntryModal.Open(i);
 
@@ -137,18 +137,18 @@ void MainWindow::RenderMainArea()
 		ImGui::TableNextColumn();
 		if (ImGui::Button("Add Password"))
 			addPasswordModal.Open();
-		ImGui::SameLine();
+		SameInnerLine();
 		if (ImGui::Button("Add File"))
 			addFileModal.Open();
 
 		ImGui::TableNextColumn();
 		ImGui::BeginDisabled();
 		ImGui::Button("Show");
-		ImGui::SameLine();
+		SameInnerLine();
 		ImGui::Button("Copy");
-		ImGui::SameLine();
+		SameInnerLine();
 		ImGui::Button("Change");
-		ImGui::SameLine();
+		SameInnerLine();
 		ImGui::Button("Delete");
 		ImGui::EndDisabled();
 

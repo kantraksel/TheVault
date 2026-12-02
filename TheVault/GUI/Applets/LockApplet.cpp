@@ -79,7 +79,7 @@ void LockApplet::Render()
 
 			if (ImGui::Button(title, ImVec2(width, 0)))
 				changeLockPasswordModal.Open(i);
-			ImGui::SameLine();
+			SameInnerLine();
 			if (ImGui::Button("Delete"))
 				deleteEntryModal.Open(i, true);
 
@@ -94,7 +94,7 @@ void LockApplet::Render()
 		ImGui::TableNextColumn();
 		ImGui::BeginDisabled();
 		ImGui::Button("Change");
-		ImGui::SameLine();
+		SameInnerLine();
 		ImGui::Button("Delete");
 		ImGui::EndDisabled();
 

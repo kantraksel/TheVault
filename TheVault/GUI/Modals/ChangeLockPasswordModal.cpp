@@ -39,6 +39,7 @@ void ChangeLockPasswordModal::OnRender()
 		SameInnerLine();
 		ImGui::Button("*");
 		isPasswordShown = ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left);
+		ImGui::SetItemTooltip("Hold to show password");
 
 		if (ImGui::Button("Change") || submit)
 		{
