@@ -5,13 +5,14 @@
 class ChangePasswordModal : public BaseIndexModal
 {
 public:
-	ChangePasswordModal(class ChangeNameModal& changeNameModal);
+	ChangePasswordModal();
 
 protected:
 	void OnRender() override;
+	void OnOpen() override;
 	void OnClose() override;
 
+	std::string nameInput;
 	std::string pwdInput;
 	bool isPasswordShown;
-	ChangeNameModal& changeNameModal;
 };

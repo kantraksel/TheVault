@@ -3,23 +3,43 @@
 #include "App/ContentStore.h"
 #include "Utils/ImGuiUtils.h"
 
-ChangePasswordModal::ChangePasswordModal(ChangeNameModal& changeNameModal) : BaseIndexModal("Change Password"), isPasswordShown{false}, changeNameModal(changeNameModal)
+ChangePasswordModal::ChangePasswordModal() : BaseIndexModal("Change Password"), isPasswordShown{false}
 {
+	nameInput.resize(256);
 	pwdInput.resize(256);
+}
+
+void ChangePasswordModal::OnOpen()
+{
+	auto& store = ContentStore::Get();
+	std::lock_guard lock(store.GetAccessLock());
+	auto name = store.GetName(selectedIndex);
+
+	memcpy_s(nameInput.data(), nameInput.size(), name.data(), name.size());
+	if (nameInput.size() > name.size())
+		nameInput[name.size()] = 0;
+
+	auto password = store.GetName(selectedIndex);
+
+	memcpy_s(pwdInput.data(), pwdInput.size(), password.data(), password.size());
+	if (pwdInput.size() > password.size())
+		pwdInput[password.size()] = 0;
 }
 
 void ChangePasswordModal::OnClose()
 {
+	memset(nameInput.data(), 0, nameInput.size());
 	memset(pwdInput.data(), 0, pwdInput.size());
 }
 
 void ChangePasswordModal::OnRender()
 {
-	auto& store = ContentStore::Get();
-	std::lock_guard lock(store.GetAccessLock());
-	Text("Name:");
+	TextWidget("Name:");
 	ImGui::SameLine();
-	Text(store.GetName(selectedIndex));
+	ImGui::InputText("##Name", nameInput.data(), nameInput.size() - 1, ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_NoUndoRedo);
+
+	TextWidget("Password:");
+	ImGui::SameLine();
 
 	SetNextRightButtonAlign("*", true);
 	if (firstFrameDraw)
@@ -35,18 +55,24 @@ void ChangePasswordModal::OnRender()
 	ImGui::SetItemTooltip("Hold to show password");
 	if (ImGui::Button("Change") || submit)
 	{
+		auto& store = ContentStore::Get();
+		bool changed = false;
+		auto name = std::string_view(nameInput.data());
+		if (!name.empty())
+		{
+			store.SetName(selectedIndex, name);
+			changed = true;
+		}
+
 		auto pwd = std::string_view(pwdInput.data());
 		if (!pwd.empty())
 		{
 			store.SetText(selectedIndex, pwd);
-			Close();
+			changed = true;
 		}
-	}
-	ImGui::SameLine();
-	if (ImGui::Button("Change Name"))
-	{
-		Close();
-		changeNameModal.Open(selectedIndex);
+
+		if (changed)
+			Close();
 	}
 	ImGui::SameLine();
 	if (ImGui::Button("Cancel"))

@@ -7,7 +7,7 @@
 
 MainWindow::MainWindow() : lockApplet(deleteEntryModal, changeNameModal), loginApplet(*this), welcomeApplet(*this),
                            processApplet(*this), aboutApplet(*this), showPasswordWarningModal(showPasswordModal),
-                           showPasswordModal(changePasswordModal), changePasswordModal(changeNameModal),
+                           showPasswordModal(changePasswordModal),
                            changeFileModal(changeNameModal)
 {
 	disabledCount = 0;

@@ -35,6 +35,7 @@ void ContentStore::Reset()
 
 int ContentStore::GetCount()
 {
+	std::lock_guard lock(accessMutex);
 	return static_cast<int>(mStore.size());
 }
 
@@ -46,6 +47,7 @@ bool ContentStore::CheckBounds(int i)
 
 bool ContentStore::IsText(int i)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return false;
 	return mStore[i].type == PassType::Text;
@@ -53,6 +55,7 @@ bool ContentStore::IsText(int i)
 
 bool ContentStore::IsFile(int i)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return false;
 	return mStore[i].type == PassType::File;
@@ -60,6 +63,7 @@ bool ContentStore::IsFile(int i)
 
 int ContentStore::Add(const std::string_view& name)
 {
+	std::lock_guard lock(accessMutex);
 	int i = static_cast<int>(mStore.size());
 
 	mStore.emplace_back(Pass
@@ -74,6 +78,7 @@ int ContentStore::Add(const std::string_view& name)
 
 std::string_view ContentStore::GetName(int i)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return {};
 	return mStore[i].name;
@@ -81,6 +86,7 @@ std::string_view ContentStore::GetName(int i)
 
 std::string_view ContentStore::GetText(int i)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return {};
 
@@ -132,6 +138,7 @@ void ContentStore::AddText(const std::string_view& name, const std::string_view&
 
 void ContentStore::SetText(int i, const std::string_view& password)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return;
 
@@ -160,6 +167,7 @@ bool ContentStore::AddFile(const std::string_view& name, const std::wstring_view
 
 bool ContentStore::SetFile(int i, const std::wstring_view& file)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return false;
 
@@ -186,6 +194,7 @@ bool ContentStore::SetFile(int i, const std::wstring_view& file)
 
 bool ContentStore::ExtractFile(int i, const std::wstring_view& file)
 {
+	std::lock_guard lock(accessMutex);
 	if (!CheckBounds(i))
 		return false;
 

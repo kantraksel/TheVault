@@ -10,7 +10,7 @@ class ContentStore
 private:
 	std::vector<struct Pass> mStore;
 	UnsavedState& unsavedState;
-	std::mutex accessMutex;
+	std::recursive_mutex accessMutex;
 
 	bool CheckBounds(int i);
 
@@ -42,7 +42,7 @@ public:
 	SecureArray Serialize();
 	bool Deserialize(const SecureArray& data);
 
-	std::mutex& GetAccessLock()
+	auto& GetAccessLock()
 	{
 		return accessMutex;
 	}
