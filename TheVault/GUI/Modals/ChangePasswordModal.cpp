@@ -51,7 +51,7 @@ void ChangePasswordModal::OnRender()
 	bool submit = ImGui::InputText("##Password", pwdInput.data(), pwdInput.size() - 1, flags);
 	SameInnerLine();
 	ImGui::Button("*");
-	isPasswordShown = ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left);
+	isPasswordShown = IsItemHeldByUser();
 	ImGui::SetItemTooltip("Hold to show password");
 	if (ImGui::Button("Change") || submit)
 	{

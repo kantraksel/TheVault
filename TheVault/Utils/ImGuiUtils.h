@@ -120,3 +120,10 @@ static void SameInnerLine()
 {
 	ImGui::SameLine(0, ImGui::GetStyle().ItemInnerSpacing.x);
 }
+
+static bool IsItemHeldByUser()
+{
+	if (ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
+		return true;
+	return ImGui::IsItemFocused() && (ImGui::IsKeyDown(ImGuiKey_Enter) || ImGui::IsKeyDown(ImGuiKey_KeypadEnter));
+}
