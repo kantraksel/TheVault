@@ -71,6 +71,7 @@ public:
 	void RemoveHint(int i);
 	Future SetHintKey(int i, const std::string_view& password);
 	void ChangeHint(int i, const std::string_view& hint);
+	void MoveHint(int i, bool increment);
 
 	enum ReturnValue
 	{

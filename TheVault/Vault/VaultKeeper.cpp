@@ -381,3 +381,17 @@ std::wstring VaultKeeper::GetVaultPath()
 	std::lock_guard lock(fileMutex);
 	return file;
 }
+
+void VaultKeeper::MoveHint(int i, bool increment)
+{
+	std::lock_guard lock(chainMutex);
+	if (i >= mChain.size() || i < 0)
+		return;
+
+	auto j = increment ? i + 1 : i - 1;
+	if (j >= mChain.size() || j < 0)
+		return;
+
+	std::swap(mChain[i], mChain[j]);
+	unsavedState.NotifyChange();
+}
