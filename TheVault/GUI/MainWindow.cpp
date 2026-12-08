@@ -108,7 +108,7 @@ void MainWindow::RenderMainArea()
 				float width = textSize.x + style.FramePadding.x * 2.0f;
 				textSize = ImGui::CalcTextSize("Copy", nullptr, true);
 				width += textSize.x + style.FramePadding.x * 2.0f;
-				width += style.ItemSpacing.x;
+				width += style.ItemInnerSpacing.x;
 
 				if (ImGui::Button("Extract", ImVec2(width, 0)))
 				{

@@ -19,7 +19,7 @@ void ChangePasswordModal::OnOpen()
 	if (nameInput.size() > name.size())
 		nameInput[name.size()] = 0;
 
-	auto password = store.GetName(selectedIndex);
+	auto password = store.GetText(selectedIndex);
 
 	memcpy_s(pwdInput.data(), pwdInput.size(), password.data(), password.size());
 	if (pwdInput.size() > password.size())

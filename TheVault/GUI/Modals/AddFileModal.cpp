@@ -35,9 +35,9 @@ void AddFileModal::OnRender()
 			auto name = std::string_view(nameInput.data());
 			if (name.empty())
 			{
-				memcpy_s(nameInput.data(), nameInput.size(), name.data(), name.size());
-				if (nameInput.size() > name.size())
-					nameInput[name.size()] = 0;
+				memcpy_s(nameInput.data(), nameInput.size(), fileName.data(), fileName.size());
+				if (nameInput.size() > fileName.size())
+					nameInput[fileName.size()] = 0;
 			}
 		}
 	}
